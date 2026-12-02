@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dumbo Burgers · Hamburgueria na Santa Lídia, Penha/SC</title>
+<meta name="description" content="Hambúrgueres artesanais na Santa Lídia, Penha/SC. Todos os burgers acompanham batata frita e Dumbonese. Aberto todos os dias, das 19h à meia-noite. Nota 4,8 no Google.">
+<meta property="og:title" content="Dumbo Burgers · Penha/SC">
+<meta property="og:description" content="Hambúrgueres artesanais com batata frita e Dumbonese. Todos os dias, das 19h à meia-noite.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/fundo-bacon.webp">
+<meta name="theme-color" content="#1f1914">
+<link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* cores do cardápio na Lovable */
+  --bg: oklch(16% .01 50);
+  --card: oklch(21% .015 50);
+  --muted: oklch(26% .015 50);
+  --border: oklch(32% .02 50);
+  --fg: oklch(96% .02 85);
+  --fg-2: oklch(72% .03 80);
+  --amarelo: oklch(82% .17 85);
+  --amarelo-fg: oklch(18% .02 50);
+  --vermelho: oklch(60% .2 32);
+  --wrap: 1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+.display{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spacing:.02em;line-height:.95}
+.amarelo{color:var(--amarelo)}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:14px 28px;font-weight:700;text-decoration:none;transition:transform .15s ease,filter .15s ease;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn-amarelo{background:var(--amarelo);color:var(--amarelo-fg)}
+.btn-vermelho{background:var(--vermelho);color:#fff}
+.btn-linha{border:1.5px solid var(--border);color:var(--fg)}
+.btn svg{width:20px;height:20px;flex-shrink:0}
+.kicker{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--vermelho);margin-bottom:12px}
+h2.display{font-size:clamp(2.8rem,6vw,4.5rem);color:var(--amarelo)}
+section{position:relative}
+
+/* topo */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .25s ease,border-color .25s ease;border-bottom:1px solid transparent}
+header.solido{background:color-mix(in oklch,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-color:var(--border)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:"Bebas Neue",sans-serif;font-size:2rem;letter-spacing:.04em;color:var(--amarelo);text-decoration:none}
+nav{display:flex;align-items:center;gap:28px}
+nav a.link{text-decoration:none;font-size:.92rem;font-weight:600;color:var(--fg-2)}
+nav a.link:hover{color:var(--fg)}
+nav .btn{padding:9px 20px;font-size:.9rem}
+
+/* abertura */
+.hero{min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:110px 0 70px}
+.hero .fundo{position:absolute;inset:0;background:url(img/fundo-bacon.webp) 70% center/cover no-repeat;transform:scale(1.04);animation:respira 18s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 8%,color-mix(in oklch,var(--bg) 75%,transparent) 45%,color-mix(in oklch,var(--bg) 25%,transparent) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 30%)}
+@keyframes respira{to{transform:scale(1.1) translateX(-1%)}}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.selo{display:inline-flex;align-items:center;gap:10px;background:color-mix(in oklch,var(--card) 80%,transparent);border:1px solid var(--border);border-radius:999px;padding:7px 16px 7px 10px;font-size:.88rem;color:var(--fg-2);margin-bottom:26px}
+.selo .estrelas{color:var(--amarelo);letter-spacing:2px}
+.selo b{color:var(--fg)}
+.hero h1{font-size:clamp(4.6rem,13vw,10rem)}
+.hero p.sub{font-size:clamp(1.05rem,2vw,1.25rem);color:var(--fg-2);max-width:470px;margin:22px 0 34px}
+.hero p.sub strong{color:var(--fg)}
+.acoes{display:flex;flex-wrap:wrap;gap:14px}
+.status{margin-top:30px;display:flex;align-items:center;gap:10px;font-size:.92rem;color:var(--fg-2)}
+.status .ponto{width:10px;height:10px;border-radius:50%;background:var(--fg-2)}
+.status.aberto .ponto{background:#4ade80;box-shadow:0 0 0 4px rgb(74 222 128/.2)}
+.status.fechado .ponto{background:var(--vermelho)}
+
+/* faixa */
+.faixa{background:var(--amarelo);color:var(--amarelo-fg);overflow:hidden;border-block:3px solid var(--amarelo-fg)}
+.faixa .trilho{display:flex;width:max-content;animation:corre 30s linear infinite}
+.faixa span{font-family:"Bebas Neue",sans-serif;font-size:1.7rem;padding:12px 0;white-space:nowrap}
+.faixa span::after{content:"✦";margin:0 26px;color:var(--vermelho)}
+@keyframes corre{to{transform:translateX(-50%)}}
+
+/* sobre */
+.sobre{padding:110px 0;overflow:hidden}
+.sobre .fundo{position:absolute;inset:0;background:url(img/fundo-cheese.webp) right center/contain no-repeat;opacity:.22;-webkit-mask-image:linear-gradient(270deg,#000 20%,transparent 75%);mask-image:linear-gradient(270deg,#000 20%,transparent 75%)}
+.sobre .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.sobre p{color:var(--fg-2);font-size:1.08rem;margin-top:20px;max-width:540px}
+.sobre p strong{color:var(--fg)}
+.numeros{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.numero{background:color-mix(in oklch,var(--card) 85%,transparent);border:1px solid var(--border);border-radius:16px;padding:24px;backdrop-filter:blur(6px)}
+.numero .display{font-size:3.4rem;color:var(--amarelo)}
+.numero small{display:block;color:var(--fg-2);font-size:.9rem;margin-top:4px}
+
+/* cardápio (vitrine) */
+.vitrine{padding:110px 0;background:linear-gradient(180deg,var(--bg),var(--card) 50%,var(--bg))}
+.topo-sec{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:46px}
+.topo-sec p{color:var(--fg-2);max-width:440px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:28px 24px;position:relative;overflow:hidden;transition:border-color .2s ease,transform .2s ease}
+.card:hover{border-color:var(--amarelo);transform:translateY(-4px)}
+.card .icone{width:52px;height:52px;border-radius:14px;background:var(--muted);display:grid;place-items:center;margin-bottom:22px;color:var(--amarelo)}
+.card .icone svg{width:28px;height:28px}
+.card h3{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:1.9rem;letter-spacing:.02em;line-height:1}
+.card p{color:var(--fg-2);font-size:.93rem;margin-top:10px}
+.card.destaque{background:var(--vermelho);border-color:var(--vermelho)}
+.card.destaque p{color:rgb(255 255 255/.85)}
+.card.destaque .icone{background:rgb(0 0 0/.18);color:#fff}
+.nota-batata{margin-top:26px;text-align:center;color:var(--fg-2);font-size:.95rem}
+.nota-batata strong{color:var(--amarelo)}
+
+/* avaliações */
+.avaliacoes{padding:110px 0;overflow:hidden}
+.avaliacoes .fundo{position:absolute;inset:0;background:url(img/fundo-frango.webp) left center/contain no-repeat;opacity:.18;-webkit-mask-image:linear-gradient(90deg,#000 15%,transparent 70%);mask-image:linear-gradient(90deg,#000 15%,transparent 70%)}
+.avaliacoes .wrap{position:relative}
+.depos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.depo{background:color-mix(in oklch,var(--card) 88%,transparent);backdrop-filter:blur(6px);border:1px solid var(--border);border-radius:18px;padding:28px;display:flex;flex-direction:column}
+.depo .estrelas{color:var(--amarelo);letter-spacing:3px;margin-bottom:14px}
+.depo blockquote{font-size:1.02rem;flex:1}
+.depo cite{margin-top:20px;font-style:normal;font-weight:700;font-size:.92rem}
+.depo cite span{display:block;font-weight:400;color:var(--fg-2);font-size:.82rem}
+.frases{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.frases span{border:1px solid var(--border);border-radius:999px;padding:8px 16px;font-size:.88rem;color:var(--fg-2);background:color-mix(in oklch,var(--bg) 70%,transparent)}
+
+/* visite */
+.visite{padding:110px 0 90px}
+.visite .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:stretch}
+.info{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:36px}
+.info ul{list-style:none;margin:26px 0 30px;display:grid;gap:20px}
+.info li{display:flex;gap:16px}
+.info li svg{width:22px;height:22px;color:var(--amarelo);flex-shrink:0;margin-top:3px}
+.info li b{display:block;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-2);font-weight:600}
+.info li a{text-decoration:none}
+.info .acoes .btn{flex:1;justify-content:center}
+.mapa{border-radius:20px;overflow:hidden;border:1px solid var(--border);min-height:380px;background:var(--card)}
+.mapa iframe{width:100%;height:100%;min-height:380px;border:0;filter:grayscale(.3) contrast(1.05)}
+
+/* chamada final */
+.final{padding:100px 0;text-align:center;overflow:hidden}
+.final .fundo{position:absolute;inset:0;background:url(img/fundo-bacon.webp) center 40%/cover no-repeat;opacity:.35}
+.final::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,color-mix(in oklch,var(--bg) 55%,transparent),var(--bg) 75%)}
+.final .wrap{position:relative;z-index:2}
+.final h2{font-size:clamp(3.2rem,8vw,6.5rem)}
+.final p{color:var(--fg-2);margin:16px auto 32px;max-width:440px}
+.final .acoes{justify-content:center}
+
+footer{border-top:1px solid var(--border);padding:30px 0;font-size:.85rem;color:var(--fg-2)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+.zap-fixo{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgb(0 0 0/.4);transition:transform .15s ease}
+.zap-fixo:hover{transform:scale(1.07)}
+.zap-fixo svg{width:30px;height:30px;color:#fff}
+
+.revela{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.revela.visivel{opacity:1;transform:none}
+
+@media (max-width:900px){
+  nav a.link{display:none}
+  .sobre .wrap,.visite .wrap{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr 1fr}
+  .depos{grid-template-columns:1fr}
+  .sobre .fundo{opacity:.14;background-position:right top;background-size:80%}
+  .avaliacoes .fundo{background-size:90%;background-position:left top}
+}
+@media (max-width:560px){
+  .hero{align-items:flex-end}
+  .hero .fundo{background-position:72% 30%}
+  .hero::after{background:linear-gradient(0deg,var(--bg) 25%,color-mix(in oklch,var(--bg) 70%,transparent) 60%,color-mix(in oklch,var(--bg) 30%,transparent) 100%)}
+  .cards{grid-template-columns:1fr}
+  .acoes .btn{flex:1;justify-content:center}
+  .numero .display{font-size:2.8rem}
+  .info{padding:26px}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero .fundo,.faixa .trilho{animation:none}
+  .revela{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+
+<header id="topo">
+  <div class="wrap">
+    <a href="#" class="logo">DUMBO BURGERS</a>
+    <nav>
+      <a class="link" href="#sobre">A casa</a>
+      <a class="link" href="#cardapio">Cardápio</a>
+      <a class="link" href="#avaliacoes">Avaliações</a>
+      <a class="link" href="#visite">Como chegar</a>
+      <a class="btn btn-amarelo" href="https://wa.me/5547996383157?text=Ol%C3%A1%2C%20Dumbo%20Burgers!" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="fundo" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="selo"><span class="estrelas">★★★★★</span><span><b>4,8</b> no Google · 176 avaliações</span></div>
+    <h1 class="display">Dumbo <span class="amarelo">Burgers</span></h1>
+    <p class="sub">Hambúrguer artesanal na Santa Lídia, em Penha. <strong>Todo burger vem com batata frita e Dumbonese.</strong></p>
+    <div class="acoes">
+      <a class="btn btn-amarelo" href="https://atosmilla.github.io/dumbo-burgers/" target="_blank" rel="noopener">Ver cardápio</a>
+      <a class="btn btn-linha" href="#visite">Como chegar</a>
+    </div>
+    <div class="status" id="status"><span class="ponto"></span><span id="status-txt">Todos os dias, das 19h à meia-noite</span></div>
+  </div>
+</section>
+
+<div class="faixa" aria-hidden="true">
+  <div class="trilho">
+    <span>Batata frita em todo burger</span><span>Dumbonese da casa</span><span>Aberto todos os dias</span><span>Santa Lídia · Penha/SC</span><span>Dumbo Box pra galera</span>
+    <span>Batata frita em todo burger</span><span>Dumbonese da casa</span><span>Aberto todos os dias</span><span>Santa Lídia · Penha/SC</span><span>Dumbo Box pra galera</span>
+  </div>
+</div>
+
+<section class="sobre" id="sobre">
+  <div class="fundo" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="revela">
+      <span class="kicker">A casa</span>
+      <h2 class="display">Burger caprichado, preço que faz voltar</h2>
+      <p>A Dumbo Burgers é a hamburgueria da Avenida Geral da Santa Lídia, em Penha. Pão macio, burger na chapa e queijo derretendo, <strong>sempre com batata frita e a Dumbonese</strong>, o molho da casa.</p>
+      <p>Vem comer aqui, com atendimento de primeira, ou peça pra levar. Pra quem está de passeio pela região do Beto Carrero, é parada certa depois de um dia cheio.</p>
+    </div>
+    <div class="numeros revela">
+      <div class="numero"><div class="display">4,8★</div><small>nota no Google</small></div>
+      <div class="numero"><div class="display">176</div><small>avaliações de clientes</small></div>
+      <div class="numero"><div class="display">7/7</div><small>aberto todos os dias</small></div>
+      <div class="numero"><div class="display">19h</div><small>até a meia-noite</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="vitrine" id="cardapio">
+  <div class="wrap">
+    <div class="topo-sec revela">
+      <div>
+        <span class="kicker">O cardápio</span>
+        <h2 class="display">Tem pra toda fome</h2>
+      </div>
+      <p>Do cheeseburger clássico ao box pra dividir com a turma. Veja os preços e monte seu pedido no cardápio online.</p>
+    </div>
+    <div class="cards">
+      <article class="card revela">
+        <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 6 0 0 1 16 0z"/><path d="M3 14h18"/><path d="M4 17h16a0 0 0 0 1 0 0 3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/></svg></div>
+        <h3>Clássicos da Dumbo</h3>
+        <p>Cheeseburger e Especial, simples ou duplo, no pão brioche ou smart.</p>
+      </article>
+      <article class="card revela">
+        <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 3 4 4 4 8a4 4 0 0 1-8 0c0-2 1-3 1-3s0 2 2 2c0-3-1-4 1-7z"/><path d="M5 15c0 4 3 7 7 7s7-3 7-7"/></svg></div>
+        <h3>Para grandes fomes</h3>
+        <p>Burgers mais altos e recheados, pra quem chega com muita fome.</p>
+      </article>
+      <article class="card revela">
+        <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 4.5a5 5 0 0 1 0 7.07l-1.41 1.41-4.24-4.24 1.41-1.41a5 5 0 0 1 4.24-2.83z"/><path d="m9.85 8.74-5.6 5.6a2 2 0 0 0 2.83 2.83l5.6-5.6"/><path d="M4 20l2-2"/></svg></div>
+        <h3>Sanduíches de frango</h3>
+        <p>Frango crocante no pão, pra quem quer variar do burger bovino.</p>
+      </article>
+      <article class="card destaque revela">
+        <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/></svg></div>
+        <h3>Dumbo Box</h3>
+        <p>Combos com 2, 3, 4 ou 6 burgers. Perfeito pra família e pros amigos.</p>
+      </article>
+    </div>
+    <p class="nota-batata revela">E ainda tem <strong>porções pra acompanhar, adicionais e bebidas</strong>.</p>
+    <div class="acoes revela" style="justify-content:center;margin-top:26px">
+      <a class="btn btn-amarelo" href="https://atosmilla.github.io/dumbo-burgers/" target="_blank" rel="noopener">Abrir o cardápio completo</a>
+    </div>
+  </div>
+</section>
+
+<section class="avaliacoes" id="avaliacoes">
+  <div class="fundo" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="topo-sec revela">
+      <div>
+        <span class="kicker">Quem comeu, aprovou</span>
+        <h2 class="display">4,8 estrelas no Google</h2>
+      </div>
+      <p>Nota média de 176 avaliações. Alguns trechos do que os clientes escreveram:</p>
+    </div>
+    <div class="depos">
+      <figure class="depo revela">
+        <div class="estrelas">★★★★★</div>
+        <blockquote>“Pense num hambúrguer saboroso! Tudo com excelente. Ambiente limpo e aconchegante. Atendimento de primeira.”</blockquote>
+        <cite>Ralph Souza<span>Avaliação no Google</span></cite>
+      </figure>
+      <figure class="depo revela">
+        <div class="estrelas">★★★★★</div>
+        <blockquote>“Fomos surpreendidos por: excelência no sabor, rapidez no pedido e preço extremamente atraente!”</blockquote>
+        <cite>Gerson Felipe Alves<span>De Campo Largo/PR, a passeio na região</span></cite>
+      </figure>
+      <figure class="depo revela">
+        <div class="estrelas">★★★★★</div>
+        <blockquote>“Lanche de ótima qualidade e preços ótimos, pedi uma vez e virei cliente.”</blockquote>
+        <cite>Cliente Dumbo<span>Avaliação no Google</span></cite>
+      </figure>
+    </div>
+    <div class="frases revela">
+      <span>“Hambúrguer gostoso, várias opções boas e excelente preço”</span>
+      <span>“Atendimento top, nota 10”</span>
+    </div>
+  </div>
+</section>
+
+<section class="visite" id="visite">
+  <div class="wrap">
+    <div class="info revela">
+      <span class="kicker">Visite a gente</span>
+      <h2 class="display">Te esperamos</h2>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><div><b>Endereço</b>Av. Geral da Santa Lídia, 5759<br>Santa Lídia, Penha/SC · 88385-000</div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><div><b>Horário</b>Todos os dias, das 19h à meia-noite</div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><div><b>Telefone e WhatsApp</b><a href="tel:+5547996383157">(47) 99638-3157</a></div></li>
+      </ul>
+      <div class="acoes">
+        <a class="btn btn-vermelho" href="https://www.google.com/maps/dir/?api=1&destination=-26.814777,-48.649475" target="_blank" rel="noopener">Traçar rota</a>
+        <a class="btn btn-linha" href="https://wa.me/5547996383157?text=Ol%C3%A1%2C%20Dumbo%20Burgers!" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <div class="mapa revela">
+      <iframe title="Mapa da Dumbo Burgers" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=-26.814777,-48.649475&z=16&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="fundo" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2 class="display">Bateu a fome? <span class="amarelo">Vem pra Dumbo.</span></h2>
+    <p>Aberto hoje e todo dia, das 19h à meia-noite.</p>
+    <div class="acoes">
+      <a class="btn btn-amarelo" href="https://atosmilla.github.io/dumbo-burgers/" target="_blank" rel="noopener">Ver cardápio</a>
+      <a class="btn btn-linha" href="#visite">Como chegar</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="ano">2026</span> Dumbo Burgers · Penha/SC</span>
+    <span>Av. Geral da Santa Lídia, 5759 · (47) 99638-3157</span>
+  </div>
+</footer>
+
+<a class="zap-fixo" href="https://wa.me/5547996383157?text=Ol%C3%A1%2C%20Dumbo%20Burgers!" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zM20.5 3.5C18.2 1.2 15.2 0 12 0 5.4 0 .1 5.3.1 11.9c0 2.1.6 4.2 1.6 6L0 24l6.3-1.6c1.7.9 3.7 1.4 5.7 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.4-8.4z"/></svg>
+</a>
+
+<script>
+// topo fica sólido ao rolar
+const topo=document.getElementById('topo');
+const aoRolar=()=>topo.classList.toggle('solido',scrollY>40);
+addEventListener('scroll',aoRolar,{passive:true});aoRolar();
+
+// aberto/fechado pelo horário de Brasília (19h às 0h, todos os dias)
+(function(){
+  const agora=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
+  const h=agora.getHours(), m=agora.getMinutes();
+  const el=document.getElementById('status'), txt=document.getElementById('status-txt');
+  if(h>=19){
+    const falta=(24*60)-(h*60+m);
+    el.classList.add('aberto');
+    txt.textContent=falta<=60?`Aberto agora · fecha em ${falta} min`:'Aberto agora · até a meia-noite';
+  }else{
+    el.classList.add('fechado');
+    const falta=(19*60)-(h*60+m);
+    txt.textContent=falta<=120?`Fechado · abre em ${Math.floor(falta/60)?Math.floor(falta/60)+'h ':''}${falta%60} min`:'Fechado agora · abre hoje às 19h';
+  }
+  document.getElementById('ano').textContent=agora.getFullYear();
+})();
+
+// aparece ao rolar
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visivel');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.revela').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
