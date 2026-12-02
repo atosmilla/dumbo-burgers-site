@@ -83,7 +83,10 @@ nav .btn{padding:9px 20px;font-size:.9rem}
 
 /* sobre */
 .sobre{padding:110px 0;overflow:hidden}
-.sobre .fundo{position:absolute;inset:0;background:url(img/fundo-cheese.webp) right center/contain no-repeat;opacity:.34;-webkit-mask-image:linear-gradient(270deg,#000 20%,transparent 75%);mask-image:linear-gradient(270deg,#000 20%,transparent 75%)}
+/* foto de fundo: quadro do tamanho da imagem, com degradê em todas as bordas */
+.foto-fundo{position:absolute;top:50%;width:min(62vw,760px);aspect-ratio:1;transform:translateY(-50%);background-size:cover;background-position:center;pointer-events:none;
+  -webkit-mask-image:radial-gradient(closest-side,#000 45%,rgb(0 0 0/.55) 70%,transparent 100%);mask-image:radial-gradient(closest-side,#000 45%,rgb(0 0 0/.55) 70%,transparent 100%)}
+.sobre .fundo{right:-6%;background-image:url(img/fundo-cheese.webp);opacity:.38}
 .sobre .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
 .sobre p{color:var(--fg-2);font-size:1.08rem;margin-top:20px;max-width:540px}
 .sobre p strong{color:var(--fg)}
@@ -111,7 +114,7 @@ nav .btn{padding:9px 20px;font-size:.9rem}
 
 /* avaliações */
 .avaliacoes{padding:110px 0;overflow:hidden}
-.avaliacoes .fundo{position:absolute;inset:0;background:url(img/fundo-frango.webp) left center/contain no-repeat;opacity:.3;-webkit-mask-image:linear-gradient(90deg,#000 15%,transparent 70%);mask-image:linear-gradient(90deg,#000 15%,transparent 70%)}
+.avaliacoes .fundo{left:-8%;background-image:url(img/fundo-frango.webp);opacity:.32}
 .avaliacoes .wrap{position:relative}
 .depos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .depo{background:color-mix(in oklch,var(--card) 88%,transparent);backdrop-filter:blur(6px);border:1px solid var(--border);border-radius:18px;padding:28px;display:flex;flex-direction:column}
@@ -159,12 +162,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .sobre .wrap,.visite .wrap{grid-template-columns:1fr}
   .cards{grid-template-columns:1fr 1fr}
   .depos{grid-template-columns:1fr}
-  .sobre .fundo{opacity:.14;background-position:right top;background-size:80%}
-  .avaliacoes .fundo{background-size:90%;background-position:left top}
+  .foto-fundo{width:110vw;top:0;transform:none}
+  .sobre .fundo{right:-30%;opacity:.2}
+  .avaliacoes .fundo{left:-30%;opacity:.2}
 }
 @media (max-width:560px){
-  nav .btn{display:none}
-  .logo{font-size:1.8rem}
+  nav .btn{padding:8px 16px;font-size:.85rem}
+  .logo{font-size:1.6rem}
   .hero{align-items:flex-end}
   .hero .fundo{background-position:72% 30%}
   .hero::after{background:linear-gradient(0deg,var(--bg) 25%,color-mix(in oklch,var(--bg) 70%,transparent) 60%,color-mix(in oklch,var(--bg) 30%,transparent) 100%)}
@@ -189,7 +193,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <a class="link" href="#cardapio">Cardápio</a>
       <a class="link" href="#avaliacoes">Avaliações</a>
       <a class="link" href="#visite">Como chegar</a>
-      <a class="btn btn-amarelo" href="https://wa.me/5547996383157?text=Ol%C3%A1%2C%20Dumbo%20Burgers!" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      <a class="btn btn-amarelo" href="https://atosmilla.github.io/dumbo-burgers/">Fazer pedido</a>
     </nav>
   </div>
 </header>
@@ -216,7 +220,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </div>
 
 <section class="sobre" id="sobre">
-  <div class="fundo" aria-hidden="true"></div>
+  <div class="fundo foto-fundo" aria-hidden="true"></div>
   <div class="wrap">
     <div class="revela">
       <span class="kicker">A casa</span>
@@ -272,7 +276,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </section>
 
 <section class="avaliacoes" id="avaliacoes">
-  <div class="fundo" aria-hidden="true"></div>
+  <div class="fundo foto-fundo" aria-hidden="true"></div>
   <div class="wrap">
     <div class="topo-sec revela">
       <div>
