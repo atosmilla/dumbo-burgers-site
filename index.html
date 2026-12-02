@@ -50,7 +50,7 @@ section{position:relative}
 header{position:fixed;inset:0 0 auto;z-index:50;transition:background .25s ease,border-color .25s ease;border-bottom:1px solid transparent}
 header.solido{background:color-mix(in oklch,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-color:var(--border)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
-.logo{font-family:"Bebas Neue",sans-serif;font-size:2rem;letter-spacing:.04em;color:var(--amarelo);text-decoration:none}
+.logo{font-family:"Bebas Neue",sans-serif;font-size:2rem;letter-spacing:.04em;color:var(--amarelo);text-decoration:none;white-space:nowrap}
 nav{display:flex;align-items:center;gap:28px}
 nav a.link{text-decoration:none;font-size:.92rem;font-weight:600;color:var(--fg-2)}
 nav a.link:hover{color:var(--fg)}
@@ -163,6 +163,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .avaliacoes .fundo{background-size:90%;background-position:left top}
 }
 @media (max-width:560px){
+  nav .btn{display:none}
+  .logo{font-size:1.8rem}
   .hero{align-items:flex-end}
   .hero .fundo{background-position:72% 30%}
   .hero::after{background:linear-gradient(0deg,var(--bg) 25%,color-mix(in oklch,var(--bg) 70%,transparent) 60%,color-mix(in oklch,var(--bg) 30%,transparent) 100%)}
